@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>電材発注</title>
+
+<!-- ホーム画面アイコン設定 -->
+<link rel="manifest" href="app.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="電材発注">
+<meta name="theme-color" content="#0b3d2e">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;text-align:center;background:#fff;color:#1d2925;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif}
+  .logo{width:112px;height:112px;border-radius:25px}
+  h1{font-size:20px;margin:0}
+  p{margin:0;font-size:14px;line-height:1.7;color:#4f5d57;max-width:320px}
+  .btn{padding:15px 28px;border-radius:12px;background:#0b3d2e;color:#fff;text-decoration:none;font-weight:700;font-size:16px}
+  .small{font-size:12px}
+  .small a{color:#0b3d2e}
+</style>
+</head>
+<body>
+  <img class="logo" src="icon-192.png" alt="">
+  <h1>電材発注</h1>
+  <p id="msg">下のボタンで電材発注を開きます。</p>
+  <a class="btn" id="open" href="https://script.google.com/a/macros/airulock.net/s/AKfycbyr7jODEVCOEiP6R0z7Qekg8jBL83LaLPRptHt7-fzItdvAcMNK5_-4vMuFPWBiyS4/exec">電材発注を開く</a>
+  <p id="hint"></p>
+  <p class="small">別のアカウントで開いてしまうときは<br><a id="switch" href="#">アカウントを切り替える</a></p>
+
+<script>
+  // アプリのURLは、上の「電材発注を開く」ボタンの href 1か所だけ。変わったらそこを書き換える。
+  var APP_URL = document.getElementById("open").href;
+  document.getElementById("switch").href =
+    "https://accounts.google.com/AccountChooser?continue=" + encodeURIComponent(APP_URL);
+
+  // ホーム画面のアイコンから起動されたか
+  var standalone = window.navigator.standalone === true ||
+    (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+
+  if (standalone) {
+    document.getElementById("msg").textContent = "電材発注を開いています…";
+    setTimeout(function () { location.replace(APP_URL); }, 400);
+  } else {
+    // ブラウザで開いたときは自動で移動せず、ホーム画面に追加できるように留まる
+    document.getElementById("msg").textContent = "このページをホーム画面に追加すると、このアイコンで開けます。";
+    document.getElementById("hint").innerHTML =
+      "iPhone：共有ボタン →「ホーム画面に追加」<br>Android：メニュー（⋮）→「ホーム画面に追加」";
+  }
+</script>
+</body>
+</html>

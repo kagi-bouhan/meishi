@@ -7,7 +7,18 @@
 <title>電材発注</title>
 
 <!-- ホーム画面アイコン設定 -->
-<link rel="manifest" href="app.webmanifest">
+<link rel="manifest" id="manifest" href="app.webmanifest">
+<script>
+  // 専用リンクの人（#k=... 付きで開いた人）は、アイコンに今のURLごと覚えさせる。
+  // manifest があると start_url で #k=... が落ちるので、そのときだけ外す。キーはこのページには書かない。
+  var KEY_MATCH = /[#&]k=([A-Za-z0-9]{40})(?:&|$)/.exec(location.hash);
+  var KEY = KEY_MATCH ? KEY_MATCH[1] : "";
+  if (KEY) {
+    var mf = document.getElementById("manifest");
+    mf.parentNode.removeChild(mf);
+  }
+  window.addEventListener("hashchange", function () { location.reload(); });
+</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -38,7 +49,12 @@
 
 <script>
   // アプリのURLは、上の「電材発注を開く」ボタンの href 1か所だけ。変わったらそこを書き換える。
-  var APP_URL = document.getElementById("open").href;
+  // 専用リンクの人は、会社ドメイン用の部分を外してキーを付けたURLを開く。
+  var openBtn = document.getElementById("open");
+  if (KEY) {
+    openBtn.href = openBtn.href.replace("/a/macros/airulock.net/s/", "/macros/s/") + "?k=" + KEY;
+  }
+  var APP_URL = openBtn.href;
   document.getElementById("switch").href =
     "https://accounts.google.com/AccountChooser?continue=" + encodeURIComponent(APP_URL);
 
@@ -53,7 +69,8 @@
     // ブラウザで開いたときは自動で移動せず、ホーム画面に追加できるように留まる
     document.getElementById("msg").textContent = "このページをホーム画面に追加すると、このアイコンで開けます。";
     document.getElementById("hint").innerHTML =
-      "iPhone：共有ボタン →「ホーム画面に追加」<br>Android：メニュー（⋮）→「ホーム画面に追加」";
+      "iPhone：Safariで開いて、共有ボタン →「ホーム画面に追加」<br>Android：Chromeで開いて、メニュー（⋮）→「ホーム画面に追加」" +
+      (KEY ? "<br><br>あなた専用のリンクです。ほかの人には渡さないでください。" : "");
   }
 </script>
 </body>
